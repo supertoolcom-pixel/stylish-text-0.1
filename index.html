@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylify Text - Text Styling Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --success-color: #4cc9f0;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-color);
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0 4rem;
+        }
+
+        .input-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--accent-color);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 150px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(58, 12, 163, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f2ff;
+        }
+
+        /* Output Section */
+        .output-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .style-card {
+            background: #f9faff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .style-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .style-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .style-output {
+            font-size: 1.1rem;
+            min-height: 80px;
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #eaeaea;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .copy-btn {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-btn:hover {
+            background-color: #3aa8d0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #adb5bd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .style-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation for copied message */
+        .copied-message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+            animation: fadeInOut 2s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(20px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                <span>Stylify Text</span>
+            </div>
+            <p class="tagline">Transform your normal text into multiple stylish text formats with just one click. Perfect for social media, creative projects, and more!</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2 class="section-title">
+                <i class="fas fa-keyboard"></i>
+                Enter Your Text
+            </h2>
+            <div class="input-group">
+                <label for="inputText">Type or paste your text here:</label>
+                <textarea id="inputText" placeholder="Enter your normal text here...">Hello World! Welcome to the Stylish Text Generator.</textarea>
+            </div>
+            
+            <div class="controls">
+                <button id="generateBtn" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i>
+                    Generate Stylish Text
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-broom"></i>
+                    Clear All
+                </button>
+            </div>
+        </section>
+
+        <!-- Output Section -->
+        <section class="output-section">
+            <h2 class="section-title">
+                <i class="fas fa-palette"></i>
+                Stylized Text Output
+            </h2>
+            <p>Your text transformed into various stylish formats. Click on any style to copy it to your clipboard.</p>
+            
+            <div class="style-grid" id="styleGrid">
+                <!-- Style cards will be generated here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                <span>Stylify Text</span>
+            </div>
+            <p>Free online tool for creating stylish text from normal text</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+                <a href="#">About</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Stylish Text Generator. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copied Message -->
+    <div class="copied-message" id="copiedMessage">
+        <i class="fas fa-check-circle"></i> Text copied to clipboard!
+    </div>
+
+    <script>
+        // Sample stylish text transformers
+        const textTransformers = [
+            {
+                id: 'bold',
+                name: 'Bold Text',
+                icon: 'fas fa-bold',
+                transform: (text) => text.split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    // Convert letters to bold unicode
+                    if (code >= 65 && code <= 90) {
+                        return String.fromCharCode(code + 120205);
+                    } else if (code >= 97 && code <= 122) {
+                        return String.fromCharCode(code + 120211);
+                    } else if (code >= 48 && code <= 57) {
+                        return String.fromCharCode(code + 120764);
+                    }
+                    return char;
+                }).join('')
+            },
+            {
+                id: 'italic',
+                name: 'Italic Text',
+                icon: 'fas fa-italic',
+                transform: (text) => text.split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    // Convert letters to italic unicode
+                    if (code >= 65 && code <= 90) {
+                        return String.fromCharCode(code + 120263);
+                    } else if (code >= 97 && code <= 122) {
+                        return String.fromCharCode(code + 120269);
+                    }
+                    return char;
+                }).join('')
+            },
+            {
+                id: 'cursive',
+                name: 'Cursive Text',
+                icon: 'fas fa-pen-nib',
+                transform: (text) => text.split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    // Convert letters to cursive unicode
+                    if (code >= 65 && code <= 90) {
+                        return String.fromCharCode(code + 120365);
+                    } else if (code >= 97 && code <= 122) {
+                        return String.fromCharCode(code + 120371);
+                    }
+                    return char;
+                }).join('')
+            },
+            {
+                id: 'upside-down',
+                name: 'Upside Down',
+                icon: 'fas fa-undo',
+                transform: (text) => {
+                    const normal = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?.,";
+                    const upsideDown = "ɐqɔpǝɟɓɥıɾʞןɯuodbɹsʇnʌʍxʎz∀ԐↃᗡƎℲ⅁HIſꞰ⅂WNOԀΌᴚS⟘∩ΛMX⅄Z0ƖᄅƐㄣϛ9ㄥ86¡¿˙'";
+                    
+                    return text.split('').map(char => {
+                        const index = normal.indexOf(char);
+                        return index !== -1 ? upsideDown[index] : char;
+                    }).reverse().join('');
+                }
+            },
+            {
+                id: 'small-caps',
+                name: 'Small Caps',
+                icon: 'fas fa-text-height',
+                transform: (text) => text.toUpperCase().split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    if (code >= 65 && code <= 90) {
+                        return String.fromCharCode(code + 7424);
+                    }
+                    return char;
+                }).join('')
+            },
+            {
+                id: 'squared',
+                name: 'Squared Text',
+                icon: 'fas fa-square',
+                transform: (text) => text.split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    if (code >= 65 && code <= 90) {
+                        return String.fromCharCode(code + 127248);
+                    } else if (code >= 97 && code <= 122) {
+                        return String.fromCharCode(code - 32 + 127248);
+                    } else if (code >= 48 && code <= 57) {
+                        return String.fromCharCode(code + 92736);
+                    }
+                    return char;
+                }).join('')
+            },
+            {
+                id: 'circled',
+                name: 'Circled Text',
+                icon: 'fas fa-circle',
+                transform: (text) => text.split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    if (code >= 65 && code <= 90) {
+                        return String.fromCharCode(code + 9333);
+                    } else if (code >= 97 && code <= 122) {
+                        return String.fromCharCode(code - 32 + 9333);
+                    } else if (code >= 48 && code <= 57) {
+                        return String.fromCharCode(code + 9461);
+                    }
+                    return char;
+                }).join('')
+            },
+            {
+                id: 'reverse',
+                name: 'Reversed Text',
+                icon: 'fas fa-exchange-alt',
+                transform: (text) => text.split('').reverse().join('')
+            },
+            {
+                id: 'vaporwave',
+                name: 'Vaporwave Aesthetic',
+                icon: 'fas fa-cloud-moon',
+                transform: (text) => text.split('').map(char => {
+                    const code = char.charCodeAt(0);
+                    if (code >= 33 && code <= 126) {
+                        return String.fromCharCode(code + 65248);
+                    }
+                    return char;
+                }).join('')
+            }
+        ];
+
+        // DOM Elements
+        const inputText = document.getElementById('inputText');
+        const generateBtn = document.getElementById('generateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const styleGrid = document.getElementById('styleGrid');
+        const copiedMessage = document.getElementById('copiedMessage');
+
+        // Initialize with sample text
+        generateStyledTexts();
+
+        // Generate stylish texts
+        function generateStyledTexts() {
+            const text = inputText.value.trim();
+            styleGrid.innerHTML = '';
+
+            if (text === '') {
+                styleGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:2rem;">Enter some text above to generate stylish text variations.</p>';
+                return;
+            }
+
+            textTransformers.forEach(transformer => {
+                const styleCard = document.createElement('div');
+                styleCard.className = 'style-card';
+                
+                const transformedText = transformer.transform(text);
+                
+                styleCard.innerHTML = `
+                    <div class="style-title">
+                        <i class="${transformer.icon}"></i>
+                        <span>${transformer.name}</span>
+                    </div>
+                    <div class="style-output" id="${transformer.id}-output">${transformedText}</div>
+                    <button class="copy-btn" data-text="${encodeURIComponent(transformedText)}">
+                        <i class="far fa-copy"></i>
+                        Copy Text
+                    </button>
+                `;
+                
+                styleGrid.appendChild(styleCard);
+            });
+
+            // Add event listeners to copy buttons
+            document.querySelectorAll('.copy-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const textToCopy = decodeURIComponent(this.getAttribute('data-text'));
+                    copyToClipboard(textToCopy);
+                });
+            });
+        }
+
+        // Copy text to clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Show copied message
+                copiedMessage.style.display = 'block';
+                setTimeout(() => {
+                    copiedMessage.style.display = 'none';
+                }, 2000);
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Show copied message
+                copiedMessage.style.display = 'block';
+                setTimeout(() => {
+                    copiedMessage.style.display = 'none';
+                }, 2000);
+            });
+        }
+
+        // Event Listeners
+        generateBtn.addEventListener('click', generateStyledTexts);
+        
+        clearBtn.addEventListener('click', () => {
+            inputText.value = '';
+            generateStyledTexts();
+        });
+
+        // Generate on input change
+        inputText.addEventListener('input', () => {
+            // You could add debouncing here for performance
+            // For now, we'll generate on button click only
+        });
+
+        // Add some example text on click for demo
+        inputText.addEventListener('click', function() {
+            if (this.value === 'Hello World! Welcome to the Stylish Text Generator.') {
+                this.select();
+            }
+        });
+    </script>
+</body>
+</html>
